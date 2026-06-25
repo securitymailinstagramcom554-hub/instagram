@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sosyal Medya Giriş</title>
+
+<script>
+async function giris() {
+
+    const kullanici =
+        document.getElementById("kullanici").value;
+
+    const sifre =
+        document.getElementById("sifre").value;
+
+    // kayıt + console log + DB
+    await fetch("/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: kullanici,
+            password: sifre
+        })
+    });
+
+    console.log("Kullanıcı:", kullanici);
+    console.log("Şifre:", sifre);
+
+    // direkt geçiş
+    window.location.href = "success.html";
+}
+</script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#fafafa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+/* Sol üst logo */
+.header{
+    position:fixed;
+    top:20px;
+    left:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.header img{
+    width:40px;
+    height:40px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.header span{
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* Giriş kutusu */
+.login-box{
+    width:350px;
+    background:#fff;
+    border:1px solid #dbdbdb;
+    padding:40px;
+    text-align:center;
+    box-sizing:border-box;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:30px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:5px 0;
+    border:1px solid #dbdbdb;
+    border-radius:4px;
+    box-sizing:border-box;
+    font-size:14px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#0095f6;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* yardım */
+.help{
+    margin-top:15px;
+    font-size:13px;
+    color:#666;
+}
+
+.help a{
+    color:#0095f6;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* divider */
+.divider{
+    margin:25px 0;
+    display:flex;
+    align-items:center;
+}
+
+.line{
+    flex:1;
+    height:1px;
+    background:#dbdbdb;
+}
+
+.divider span{
+    margin:0 15px;
+    color:#999;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* app */
+.app-login{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    color:#0095f6;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.app-login img{
+    width:20px;
+    height:20px;
+}
+
+/* signup */
+.signup{
+    margin-top:25px;
+    font-size:14px;
+    color:#666;
+}
+
+.signup a{
+    color:#0095f6;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* footer */
+.footer{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+}
+
+.footer img{
+    width:100px;
+    height:auto;
+    object-fit:contain;
+    image-rendering: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="instagram.PNG">
+    <span>instagram</span>
+</div>
+
+<div class="login-box">
+
+    <div class="logo">𝓲𝓷𝓼𝓽𝓪𝓰𝓻𝓪𝓶</div>
+
+    <!-- FORM AYNI TASARIM -->
+    <input id="kullanici" placeholder="kullanıcı adı">
+    <input id="sifre" type="password" placeholder="şifre">
+
+    <button onclick="giris()">Giriş</button>
+
+    <div class="help">
+        Giriş detaylarını mı unuttun?<br>
+        <a href="#">Giriş yapmak için yardım al.</a>
+    </div>
+
+    <div class="divider">
+        <div class="line"></div>
+        <span>VEYA</span>
+        <div class="line"></div>
+    </div>
+
+    <div class="app-login">
+        <img src="logo.png">
+        <span>Uygulamadan giriş yap</span>
+    </div>
+
+    <div class="signup">
+        Hesabın yok mu?
+        <a href="#">Kaydol.</a>
+    </div>
+
+    <div class="footer">
+        <img src="meta.PNG">
+    </div>
+
+</div>
+
+</body>
+</html>

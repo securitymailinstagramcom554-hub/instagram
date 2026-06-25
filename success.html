@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Instagram</title>
+<body>
+    <div class="header">
+    <img src="instagram.PNG">
+    <span>instagram</span>
+</div>
+</body>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#fafafa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.header{
+    position:fixed;
+    top:20px;
+    left:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.header img{
+    width:40px;
+    height:40px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.header span{
+    font-size:22px;
+    font-weight:bold;
+}
+/* loading ekranı */
+.box{
+    text-align:center;
+}
+
+.spinner{
+    width:60px;
+    height:60px;
+    border:6px solid #ddd;
+    border-top:6px solid #0095f6;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:0 auto 20px;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+.text{
+    font-size:18px;
+    color:#333;
+}
+
+/* hata ekranı */
+.error{
+    display:none;
+    text-align:center;
+}
+
+.error h1{
+    color:#333;
+}
+
+.error p{
+    color:#777;
+}
+</style>
+
+<script>
+setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("error").style.display = "block";
+}, 10000);
+</script>
+
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading" class="box">
+    <div class="spinner"></div>
+    <div class="text">Instagram yükleniyor...</div>
+</div>
+
+<!-- ERROR -->
+<div id="error" class="error">
+    <h1>Bağlantı hatası</h1>
+    <p>İnternet bağlantınızı kontrol edin ve tekrar deneyin.</p>
+</div>
+
+</body>
+</html>
